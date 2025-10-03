@@ -1,0 +1,6 @@
+bind_addr = ":8787"
+log_level = "debug"
+database_url = "postgres://postgres:randomTry6@postgres_db:5432/messenger_notification?sslmode=disable"
+redis_addr = "redis:6379"
+kafka_brokers = ["kafka:29092"]
+

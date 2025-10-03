@@ -1,0 +1,15 @@
+bind_addr = ":8585"
+log_level = "debug"
+database_url = "postgres://postgres:randomTry6@postgres_db:5432/messenger_auth?sslmode=disable"
+session_key = "8109612acafb4ae0ff34f5f1fa549577f4ca3a4a294f559498c111cc7d92973e5dde4eb64f086b49e063708705338f29b694047c09c850f5bb21da65f37036b3"
+
+[s3]
+bucket = "my-bucket-name"
+region = "us-east-1"
+endpoint = "http://localhost:9000"
+access_key = "minioadmin"
+secret_key = "minioadmin"
+
+[grpc]
+port = 44044
+timeout = "5s"

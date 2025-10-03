@@ -1,0 +1,55 @@
+version: "3"
+
+tasks:
+  build:
+    desc: "Собрать бинарник apiserver"
+    cmds:go build -v -o bin/apiserver.exe ./cmd/apiserver
+      - 
+    sources:
+      - cmd/apiserver/*.go
+      - internal/**/*.go
+    generates:
+      - bin/apiserver.exe
+
+  run:
+    desc: "Запустить apiserver (через собранный бинарник)"
+    deps: [build]
+    cmds:
+      - cmd: bin/apiserver.exe
+        silent: false
+
+  run-dev:
+    desc: "Запустить apiserver напрямую (go run)"
+    cmds:
+      - go run ./cmd/apiserver
+
+  test:
+    desc: "Прогнать все тесты"
+    cmds:
+      - go test -v -race -timeout 30s ./...
+
+  migrate-up:
+    desc: "Накатить все миграции"
+    cmds:
+      - migrate -path migrations -database "postgres://postgres:randomTry6@localhost:5432/messenger_chat?sslmode=disable" up
+
+  migrate-down:
+    desc: "Откатить последнюю миграцию"
+    cmds:
+      - migrate -path migrations -database "postgres://postgres:randomTry6@localhost:5432/messenger_chat?sslmode=disable" down 1
+
+  migrate-drop:
+    desc: "Полностью снести все данные и структуру БД (осторожно!)"
+    cmds:
+      - migrate -path migrations -database "postgres://postgres:randomTry6@localhost:5432/messenger_chat?sslmode=disable" drop -f
+
+  psql:
+    desc: "Зайти в базу messenger_chat через psql"
+    cmds:
+      - psql -U postgres -d messenger_chat -h localhost -p 5432
+
+
+  clean:
+    desc: "Удалить бинарники"
+    cmds:
+      - powershell Remove-Item -Recurse -Force bin

@@ -1,0 +1,17 @@
+FROM golang:1.24-alpine AS builder
+
+WORKDIR /src
+RUN apk add --no-cache git
+
+COPY . .
+
+RUN go work vendor
+
+WORKDIR /src/chat
+RUN CGO_ENABLED=0 go build -v -mod=vendor -o /app/apiserver ./cmd/apiserver
+
+FROM alpine:3.19
+WORKDIR /app
+COPY --from=builder /app/apiserver ./apiserver
+
+CMD ["./apiserver"]

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "messenger.com/messproto/protos/auth";
+
+message User {
+  int64 id = 1;
+  string login = 2;
+  string photo = 3;
+  string description = 4;
+  bool is_admin = 5;
+}
+
+message WhoAmIRequest {
+  string session_id = 1;
+}
+
+message WhoAmIResponse {
+  User user = 1;
+}
+
+message FindUserByIDRequest {
+  int64 id = 1;
+}
+
+message FindUserByIDResponse {
+  User user = 1;
+}
+
+message FindUserByLoginRequest {
+  string login = 1;
+}
+
+message FindUserByLoginResponse {
+  User user = 1;
+}
+
+service AuthService {
+  rpc WhoAmI(WhoAmIRequest) returns (WhoAmIResponse);
+  rpc FindUserByID(FindUserByIDRequest) returns (FindUserByIDResponse);
+  rpc FindUserByLogin(FindUserByLoginRequest) returns (FindUserByLoginResponse);
+}
+
